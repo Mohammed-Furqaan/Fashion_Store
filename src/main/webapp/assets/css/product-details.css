@@ -1,0 +1,345 @@
+/* ==========================================================================
+   FashionStore — Product Details Page CSS
+   Uses design tokens from global.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Breadcrumb
+   -------------------------------------------------------------------------- */
+.breadcrumb {
+  padding-block: var(--space-4);
+}
+
+.breadcrumb__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.breadcrumb__link {
+  color: var(--color-gray-600);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb__link:hover {
+  color: var(--color-accent);
+}
+
+.breadcrumb__sep {
+  color: var(--color-gray-400);
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+.breadcrumb__item--current {
+  color: var(--color-brand-black);
+  font-weight: var(--font-weight-medium);
+}
+
+/* --------------------------------------------------------------------------
+   Product Detail Layout
+   -------------------------------------------------------------------------- */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  padding-block: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 767px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Image Column
+   -------------------------------------------------------------------------- */
+.product-detail__image-col {
+  position: sticky;
+  top: calc(64px + var(--space-4));
+}
+
+.product-detail__image-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-gray-100);
+}
+
+.product-detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Info Column
+   -------------------------------------------------------------------------- */
+.product-detail__info-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.product-detail__brand {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.product-detail__name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-black);
+  line-height: 1.2;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .product-detail__name {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Rating */
+.product-detail__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.05em;
+}
+
+.product-detail__rating-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+}
+
+/* Price */
+.product-detail__price-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.product-detail__price {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-black);
+}
+
+.product-detail__discount-badge {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+}
+
+.product-detail__out-of-stock {
+  display: inline-block;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--color-error-bg);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+/* Description */
+.product-detail__description {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-700);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Sections */
+.product-detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.product-detail__section-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Size chips */
+.product-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-chip {
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-700);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  min-height: 44px;
+  min-width: 52px;
+}
+
+.size-chip:hover:not(:disabled) {
+  border-color: var(--color-brand-black);
+  color: var(--color-brand-black);
+}
+
+.size-chip.active,
+.size-chip[aria-pressed="true"] {
+  background-color: var(--color-brand-black);
+  border-color: var(--color-brand-black);
+  color: var(--color-white);
+}
+
+.size-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Quantity stepper */
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.qty-stepper__btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+  border: none;
+  cursor: pointer;
+  color: var(--color-gray-700);
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.qty-stepper__btn:hover {
+  background-color: var(--color-gray-200);
+}
+
+.qty-stepper__input {
+  width: 60px;
+  height: 44px;
+  text-align: center;
+  border: none;
+  border-left: 1.5px solid var(--color-gray-300);
+  border-right: 1.5px solid var(--color-gray-300);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-black);
+  background-color: var(--color-white);
+  -moz-appearance: textfield;
+}
+
+.qty-stepper__input::-webkit-outer-spin-button,
+.qty-stepper__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-stepper__input:focus {
+  outline: none;
+}
+
+/* Actions */
+.product-detail__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.product-detail__add-btn {
+  flex: 1;
+  min-width: 180px;
+  font-size: var(--font-size-base);
+  padding: var(--space-4) var(--space-6);
+}
+
+.product-detail__wishlist-btn {
+  min-width: 120px;
+}
+
+.product-detail__wishlist-btn.wishlist-active {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.product-detail__wishlist-btn.wishlist-active svg {
+  fill: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Related Products + Recently Viewed
+   -------------------------------------------------------------------------- */
+.related-products {
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--color-gray-200);
+  margin-top: var(--space-8);
+}
+
+.related-products__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-black);
+  margin-bottom: var(--space-6);
+}
+
+.related-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .related-products__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.recently-viewed {
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--color-gray-200);
+}
